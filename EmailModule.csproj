@@ -1,0 +1,65 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Configurations>Debug;Release;EasyTest</Configurations>
+  </PropertyGroup>
+  <!-- Il progetto vive nella radice del repo: senza queste esclusioni il glob **/*.cs
+       compilerebbe anche i sorgenti del progetto di test. -->
+  <ItemGroup>
+    <Compile Remove="EmailModule.Tests\**" />
+    <None Remove="EmailModule.Tests\**" />
+    <EmbeddedResource Remove="EmailModule.Tests\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Images\BO_EmailSettings.png" />
+    <None Remove="Images\BO_EmailSettings_24x24.png" />
+    <None Remove="Images\BO_EmailSettings_32x32.png" />
+    <None Remove="Images\BO_EmailSettings_64x64.png" />
+    <None Remove="Model.DesignedDiffs.xafml" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\BO_EmailSettings.png" />
+    <EmbeddedResource Include="Images\BO_EmailSettings_24x24.png" />
+    <EmbeddedResource Include="Images\BO_EmailSettings_32x32.png" />
+    <EmbeddedResource Include="Images\BO_EmailSettings_64x64.png" />
+    <EmbeddedResource Include="Model.DesignedDiffs.xafml" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+    <PackageReference Include="Microsoft.Graph" Version="5.*" />
+    <PackageReference Include="DevExpress.ExpressApp" Version="26.1.5" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" Version="26.1.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance" Version="26.1.5" />
+    <PackageReference Include="DevExpress.ExpressApp.EFCore" Version="26.1.5" />
+    <PackageReference Include="DevExpress.Persistent.Base" Version="26.1.5" />
+    <PackageReference Include="DevExpress.Persistent.BaseImpl.EFCore" Version="26.1.5" />
+    <PackageReference Include="MailKit" Version="4.16.0" />
+    <PackageReference Include="MessagePack" Version="3.1.7" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="9.0.14" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.4" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="9.0.14" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.14" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.14" />
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.83.3" />
+    <PackageReference Include="Microsoft.Kiota.Abstractions" Version="1.22.2" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="9.0.15" />
+    <PackageReference Include="MimeKit" Version="4.16.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.17.0" />
+    <PackageReference Include="System.Text.Json" Version="10.0.5" />
+  
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.14">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+	<PropertyGroup Label="Pacchetto">
+		<!-- Il nome del pacchetto cambia, l'assembly e i namespace no: XAF salva i nomi dei tipi nel database. -->
+		<PackageId>AlbertoPiccioli.Xaf.EmailModule</PackageId>
+		<Description>Modulo DevExpress XAF per inviare email via SMTP o Microsoft Graph, con le impostazioni salvate nel database.</Description>
+	</PropertyGroup>
+</Project>
